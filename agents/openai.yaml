@@ -1,0 +1,6 @@
+interface:
+  display_name: "即梦数字人"
+  short_description: "脚本化调用即梦网页数字人口播模式"
+  default_prompt: "Use $jimeng-digital-human to generate a Jimeng digital-human talking-head video from a reference image or video plus cloned audio."
+policy:
+  allow_implicit_invocation: true

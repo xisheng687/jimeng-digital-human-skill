@@ -1,0 +1,15 @@
+{
+  "concurrency": 2,
+  "reference_type": "video",
+  "model_req_key": "dreamina_lib_sync_base",
+  "mode": "standard",
+  "supported_modes": "standard",
+  "benefit_type": "lip_sync_avatar_std",
+  "items": [
+    {
+      "id": "sample_001",
+      "video_file": "assets/teacher_reference_9x16.mp4",
+      "audio_file": "assets/teacher_audio_001.mp3"
+    }
+  ]
+}

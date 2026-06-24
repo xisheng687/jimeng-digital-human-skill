@@ -1,0 +1,28 @@
+{
+  "extend": {
+    "root_model": "dreamina_lib_sync_image_quick_1.5",
+    "m_video_commerce_info": {
+      "amount": 8,
+      "benefit_type": "lip_sync_avatar_omni_15_quick",
+      "resource_id": "generate_video",
+      "resource_id_type": "str",
+      "resource_sub_type": "aigc"
+    },
+    "workspace_id": 0,
+    "m_video_commerce_info_list": [
+      {
+        "amount": 8,
+        "benefit_type": "lip_sync_avatar_omni_15_quick",
+        "resource_id": "generate_video",
+        "resource_id_type": "str",
+        "resource_sub_type": "aigc"
+      }
+    ]
+  },
+  "submit_id": "REPLACE_WITH_UUID_AT_RUNTIME",
+  "metrics_extra": "{}",
+  "draft_content": "{\"type\":\"draft\",\"id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"min_version\":\"3.1.4\",\"min_features\":[],\"is_from_tsn\":true,\"version\":\"3.3.20\",\"main_component_id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"component_list\":[{\"type\":\"video_base_component\",\"id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"min_version\":\"1.0.0\",\"aigc_mode\":\"workbench\",\"metadata\":{\"type\":\"\",\"id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"created_platform\":3,\"created_platform_version\":\"\",\"created_time_in_ms\":\"REPLACE_WITH_TIMESTAMP_AT_RUNTIME\",\"created_did\":\"\"},\"generate_type\":\"lip_sync\",\"abilities\":{\"type\":\"\",\"id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"lip_sync\":{\"type\":\"\",\"id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"min_version\":\"1.0.0\",\"reference_type\":\"image\",\"audio_before_conversion\":{\"type\":\"audio\",\"id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"source_from\":\"upload\",\"vid\":\"REPLACE_WITH_AUDIO_VID\",\"duration\":8000,\"name\":\"\"},\"image\":{\"type\":\"image\",\"id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"source_from\":\"upload\",\"platform_type\":1,\"name\":\"\",\"image_uri\":\"REPLACE_WITH_UPLOADED_IMAGE_URI\",\"width\":1080,\"height\":1920,\"format\":\"\",\"uri\":\"REPLACE_WITH_UPLOADED_IMAGE_URI\"},\"audio\":{\"type\":\"audio\",\"id\":\"REPLACE_WITH_UUID_AT_RUNTIME\",\"source_from\":\"upload\",\"vid\":\"REPLACE_WITH_AUDIO_VID\",\"duration\":8000,\"name\":\"uploaded_audio\"},\"audio_resource_id\":\"\",\"audio_tone_id\":\"自定义音色\",\"audio_item_platform\":2,\"mode\":\"hq_480\",\"supported_modes\":[\"hq\",\"hq_480\"],\"seed\":\"123456789\",\"prompt\":\"参考上传素材中的人物，保持同一个人物身份、同一张脸、同样发型、服装、背景、光线、机位、构图和人物大小。人物自然面对镜头讲话，嘴型与上传音频同步，表情自然平静，轻微眨眼，自然呼吸，头部只有很小幅度自然动作。不要夸张表演，不要大幅度转头，不要身体晃动。不要字幕、文字、logo、水印，不要换脸，不要改变年龄、衣服、背景或镜头距离。\",\"model_req_key\":\"dreamina_lib_sync_image_quick_1.5\",\"before_silence_millisecond\":0,\"after_silence_millisecond\":0}}}]}",
+  "http_common_info": {
+    "aid": 513695
+  }
+}
