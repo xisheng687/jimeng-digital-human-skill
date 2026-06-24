@@ -8,8 +8,8 @@
   "items": [
     {
       "id": "sample_001",
-      "video_file": "assets/teacher_reference_9x16.mp4",
-      "audio_file": "assets/teacher_audio_001.mp3"
+      "video_file": "assets/avatar_video_9x16.mp4",
+      "audio_file": "assets/speech_audio_001.mp3"
     }
   ]
 }

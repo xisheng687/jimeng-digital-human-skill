@@ -223,7 +223,7 @@ Manifest shape:
   {
     "concurrency": 2,
     "items": [
-      { "id": "teacher_001", "audio_file": "assets/teacher_audio_001.mp3" }
+      { "id": "sample_001", "audio_file": "assets/speech_audio_001.mp3" }
     ]
   }
 

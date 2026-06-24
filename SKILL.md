@@ -1,6 +1,6 @@
 ---
 name: jimeng-digital-human
-description: Use when Codex needs to generate Jimeng/Dreamina digital-human talking-head videos that the official dreamina CLI does not expose, especially Jimeng web Digital Human quick/master/basic modes using a logged-in web sessionid, local reference image or video, and cloned audio. Trigger for 即梦数字人, Dreamina/Jimeng digital human, 数字人快速模式, 大师模式, 基础模式, lip-sync image/video, or scripts that should consume Jimeng account credits instead of Volcengine/BytePlus API quota.
+description: Use when Codex needs to generate Jimeng/Dreamina digital-human talking-head videos that the official dreamina CLI does not expose, especially Jimeng web Digital Human quick/master/basic modes using a logged-in web sessionid, an input image or video, and speech audio. Trigger for 即梦数字人, Dreamina/Jimeng digital human, 数字人快速模式, 大师模式, 基础模式, lip-sync image/video, or scripts that should consume Jimeng account credits instead of Volcengine/BytePlus API quota.
 ---
 
 # Jimeng Digital Human
@@ -21,13 +21,13 @@ Never store or print the user's raw `sessionid` in reports, manifests, logs, or 
 
 Use the current verified modes:
 
-| User intent | Reference input | Mode | model_req_key | benefit_type | Cost observed |
+| User intent | Input | Mode | model_req_key | benefit_type | Cost observed |
 |---|---|---|---|---|---:|
-| Photo to talking teacher | image + audio | quick | `dreamina_lib_sync_image_quick_1.5` | `lip_sync_avatar_omni_15_quick` | ~2 credits/sec |
-| Higher quality photo talking teacher | image + audio | master | `dreamina_lib_sync_image_master_1.0` | `lip_sync_avatar_master_free_trial_vip` | ~8 credits/sec |
-| Replace mouth on existing teacher video | video + audio | basic | `dreamina_lib_sync_base` | `lip_sync_avatar_std` | ~0.5 credits/sec |
+| Image-based digital human talking segment | image + audio | quick | `dreamina_lib_sync_image_quick_1.5` | `lip_sync_avatar_omni_15_quick` | ~2 credits/sec |
+| Higher quality image-based talking segment | image + audio | master | `dreamina_lib_sync_image_master_1.0` | `lip_sync_avatar_master_free_trial_vip` | ~8 credits/sec |
+| Video-based lip-sync talking segment | video + audio | basic | `dreamina_lib_sync_base` | `lip_sync_avatar_std` | ~0.5 credits/sec |
 
-Current Jimeng config exposes image reference for quick/master and video reference for basic. Do not assume image+basic or video+quick/master exist unless re-verified from the web config.
+Current Jimeng config exposes image input for quick/master and video input for basic. Do not assume image+basic or video+quick/master exist unless re-verified from the web config.
 
 ## Scripts
 
@@ -64,7 +64,7 @@ Image quick mode:
 ```bash
 node ~/.agents/skills/jimeng-digital-human/scripts/jimeng_digitalhuman_replay.mjs \
   --reference-type image \
-  --audio-file assets/teacher_audio_001.mp3 \
+  --audio-file assets/speech_audio_001.mp3 \
   --image-uri your_uploaded_image_uri \
   --model-req-key dreamina_lib_sync_image_quick_1.5 \
   --mode hq_480 \
@@ -80,7 +80,7 @@ Image master mode:
 ```bash
 node ~/.agents/skills/jimeng-digital-human/scripts/jimeng_digitalhuman_replay.mjs \
   --reference-type image \
-  --audio-file assets/teacher_audio_001.mp3 \
+  --audio-file assets/speech_audio_001.mp3 \
   --image-uri your_uploaded_image_uri \
   --model-req-key dreamina_lib_sync_image_master_1.0 \
   --mode hq \
@@ -96,8 +96,8 @@ Video basic mode:
 ```bash
 node ~/.agents/skills/jimeng-digital-human/scripts/jimeng_digitalhuman_replay.mjs \
   --reference-type video \
-  --video-file assets/teacher_reference_9x16.mp4 \
-  --audio-file assets/teacher_audio_001.mp3 \
+  --video-file assets/avatar_video_9x16.mp4 \
+  --audio-file assets/speech_audio_001.mp3 \
   --model-req-key dreamina_lib_sync_base \
   --mode standard \
   --supported-modes standard \
@@ -123,9 +123,9 @@ Use a JSON manifest for batches. Keep concurrency low first; `2` is verified.
   "benefit_type": "lip_sync_avatar_std",
   "items": [
     {
-      "id": "teacher_001",
-      "video_file": "assets/teacher_reference_9x16.mp4",
-      "audio_file": "assets/teacher_audio_001.mp3"
+      "id": "sample_001",
+      "video_file": "assets/avatar_video_9x16.mp4",
+      "audio_file": "assets/speech_audio_001.mp3"
     }
   ]
 }
@@ -158,10 +158,10 @@ Also inspect output with `ffprobe` and, when quality matters, make a small conta
 
 ## Production Judgment
 
-Use image quick mode when the user only has a teacher photo. Use video basic mode when a stable 9:16 teacher reference video exists and low cost matters. Use master mode only for high-quality samples or comparison because it is much more expensive.
+Use image quick mode when the user has an input image. Use video basic mode when a stable 9:16 input video exists and low cost matters. Use master mode only for high-quality samples or comparison because it is much more expensive.
 
-For a complete talking-head video with a listener intro, combine this skill with the official CLI route:
+For a complete talking-head video with an intro segment, combine this skill with the official CLI route:
 
-`digital human talking segment -> extract first frame -> dreamina frames2video seedance2.0mini listener segment using talking first frame as tail frame -> stitch`
+`digital human talking segment -> extract first frame -> dreamina frames2video seedance2.0mini intro segment using talking first frame as tail frame -> stitch`
 
-Reference-video basic mode inherits the reference video's framing and motion. If the reference video is not 9:16, the generated output may not be 9:16 either.
+Video basic mode inherits the input video's framing and motion. If the input video is not 9:16, the generated output may not be 9:16 either.

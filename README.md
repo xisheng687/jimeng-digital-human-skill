@@ -1,6 +1,6 @@
 # 即梦数字人口播 Skill
 
-把即梦网页端「数字人」能力封装成可脚本化流程：用参考图或参考视频加一段音频，提交到即梦数字人快速/大师/基础模式，自动轮询任务并下载口播视频。
+把即梦网页端「数字人」能力封装成可脚本化流程：用人物图或人物视频加一段口播音频，提交到即梦数字人快速/大师/基础模式，自动轮询任务并下载口播视频。
 
 > 非官方项目：本仓库依赖即梦网页端内部接口，可能会随即梦网页版本变化而失效。真实提交会消耗你的即梦账号积分。
 
@@ -8,21 +8,21 @@
 
 即梦官方 `dreamina` CLI 已经覆盖了很多图片、视频、首尾帧生成能力，但目前并不直接暴露网页端「生成 -> 数字人」里的快速模式、大师模式和基础模式。这个 Skill 补齐的就是这块能力：复用你自己的即梦网页登录态，走网页 mweb 接口，消耗即梦账号积分，而不是火山引擎或 BytePlus 的 API 额度。
 
-适合的场景：
+适合的流程：
 
-- 老师照片 + 克隆音频 -> 数字人口播视频
-- 老师参考视频 + 克隆音频 -> 低成本对口型视频
-- 批量生成口播视频，并记录任务 ID、积分消耗、输入素材和输出路径
+- 人物图 + 口播音频 -> 数字人口播视频
+- 人物视频 + 口播音频 -> 对口型数字人口播视频
+- 批量生成口播视频，并记录任务 ID、积分消耗、输入文件和输出路径
 
 ## 支持模式
 
-| 模式 | 输入 | 适合场景 | 实测成本量级 |
+| 模式 | 输入 | 适合流程 | 实测成本量级 |
 |---|---|---|---:|
-| 快速模式 | 参考图 + 音频 | 只有人物照片，需要生成自然口播 | 约 2 积分/秒 |
-| 大师模式 | 参考图 + 音频 | 高质量抽样或对照 | 约 8 积分/秒 |
-| 基础模式 | 参考视频 + 音频 | 已有稳定人物视频，只替换口型 | 约 0.5 积分/秒 |
+| 快速模式 | 人物图 + 音频 | 用单张人物图生成自然口播 | 约 2 积分/秒 |
+| 大师模式 | 人物图 + 音频 | 高质量抽样或对照 | 约 8 积分/秒 |
+| 基础模式 | 人物视频 + 音频 | 用现有人物视频生成对口型口播 | 约 0.5 积分/秒 |
 
-基础模式本质上更像「参考视频对口型」：它会继承参考视频的动作、机位、比例和表情。若要发短视频，建议准备标准 9:16 参考视频。
+基础模式本质上更像「视频对口型」：它会继承输入视频的动作、机位、比例和表情。若要发短视频，建议准备标准 9:16 人物视频。
 
 ## 前置条件
 
@@ -32,7 +32,7 @@
 - 推荐安装 `ffmpeg`/`ffprobe` 用于检查生成视频规格。
 - 推荐安装官方 `dreamina` CLI，用于查询积分和继续使用即梦官方已暴露的图片/视频能力。
 - 你能从浏览器复制 `sessionid` cookie。
-- 参考图模式目前需要你提供已经上传到即梦/ImageX 的 `image_uri`；参考视频和音频支持本地文件上传。
+- 图片模式目前需要你提供已经上传到即梦/ImageX 的 `image_uri`；视频和音频支持本地文件上传。
 
 这个项目不包含任何官方私有 API Key，也不使用火山引擎/BytePlus AK/SK。
 
@@ -50,11 +50,11 @@ chmod +x ~/.agents/skills/jimeng-digital-human/scripts/*.mjs
 
 ## 5 分钟最小路径
 
-新手建议先跑「参考视频 + 音频 + 基础模式」，因为视频和音频都支持本地上传，不需要额外准备 `image_uri`。
+新手建议先跑「人物视频 + 音频 + 基础模式」，因为视频和音频都支持本地上传，不需要额外准备 `image_uri`。
 
 1. 安装仓库。
 2. 在即梦网页复制 `sessionid` 并写入 `~/.agents/secrets/.env`。
-3. 准备两个本地文件：`assets/teacher_reference_9x16.mp4` 和 `assets/teacher_audio_001.mp3`。
+3. 准备两个本地文件：`assets/avatar_video_9x16.mp4` 和 `assets/speech_audio_001.mp3`。
 4. 先运行批量 dry-run，确认 manifest 和请求体能生成。
 5. 确认积分余额后，再去掉 `--dry-run` 真实提交。
 
@@ -86,23 +86,23 @@ chmod 600 ~/.agents/secrets/.env
 
 ## 关于 image_uri
 
-参考图快速/大师模式需要 `--image-uri`，它是即梦/ImageX 上传后的图片 URI，不是本地图片路径。
+图片快速/大师模式需要 `--image-uri`，它是即梦/ImageX 上传后的图片 URI，不是本地图片路径。
 
-当前脚本已经支持本地音频和本地参考视频上传，但尚未封装本地图片上传。因此：
+当前脚本已经支持本地音频和本地视频上传，但尚未封装本地图片上传。因此：
 
 - 如果你已经从网页 HAR 或其他脚本拿到了图片 `image_uri`，可以用快速/大师模式。
-- 如果你只有本地文件，新手建议先用「参考视频 + 音频 + 基础模式」。
+- 如果你只有本地文件，新手建议先用「人物视频 + 音频 + 基础模式」。
 - 后续可以继续扩展图片上传能力，把本地图片转成 `image_uri`。
 
 ## 单条使用
 
-参考视频 + 音频，基础模式：
+人物视频 + 音频，基础模式：
 
 ```bash
 node ~/.agents/skills/jimeng-digital-human/scripts/jimeng_digitalhuman_replay.mjs \
   --reference-type video \
-  --video-file assets/teacher_reference_9x16.mp4 \
-  --audio-file assets/teacher_audio_001.mp3 \
+  --video-file assets/avatar_video_9x16.mp4 \
+  --audio-file assets/speech_audio_001.mp3 \
   --model-req-key dreamina_lib_sync_base \
   --mode standard \
   --supported-modes standard \
@@ -112,13 +112,13 @@ node ~/.agents/skills/jimeng-digital-human/scripts/jimeng_digitalhuman_replay.mj
   --download-dir jimeng_digitalhuman_runs/results
 ```
 
-参考图 + 音频，快速模式：
+人物图 + 音频，快速模式：
 
 ```bash
 node ~/.agents/skills/jimeng-digital-human/scripts/jimeng_digitalhuman_replay.mjs \
   --reference-type image \
   --image-uri your_uploaded_image_uri \
-  --audio-file assets/teacher_audio_001.mp3 \
+  --audio-file assets/speech_audio_001.mp3 \
   --model-req-key dreamina_lib_sync_image_quick_1.5 \
   --mode hq_480 \
   --supported-modes hq,hq_480 \
@@ -146,9 +146,9 @@ node ~/.agents/skills/jimeng-digital-human/scripts/jimeng_digitalhuman_replay.mj
   "benefit_type": "lip_sync_avatar_std",
   "items": [
     {
-      "id": "teacher_001",
-      "video_file": "assets/teacher_reference_9x16.mp4",
-      "audio_file": "assets/teacher_audio_001.mp3"
+      "id": "sample_001",
+      "video_file": "assets/avatar_video_9x16.mp4",
+      "audio_file": "assets/speech_audio_001.mp3"
     }
   ]
 }
@@ -174,7 +174,7 @@ node ~/.agents/skills/jimeng-digital-human/scripts/jimeng_digitalhuman_batch.mjs
   --concurrency 2
 ```
 
-建议真实提交从并发 1-2 开始，确认账号和素材稳定后再提高。
+建议真实提交从并发 1-2 开始，确认账号和输入文件稳定后再提高。
 
 输出通常在：
 
@@ -197,12 +197,12 @@ mkdir -p ~/.agents/skills && git clone https://github.com/xisheng687/jimeng-digi
 ## 安全提醒
 
 - 不要提交 `~/.agents/secrets/.env`。
-- 不要把 `sessionid`、Cookie、上传 token、HAR 响应、生成结果视频、个人素材提交到公开仓库。
+- 不要把 `sessionid`、Cookie、上传 token、HAR 响应、生成结果视频、个人文件提交到公开仓库。
 - Cookie 泄露基本等同于账号登录态泄露，请把 `~/.agents/secrets/.env` 当作密码文件保管。
 - 这个项目依赖网页端内部接口，可能会随即梦网页版本变化而失效。
 - 真实提交会消耗即梦账号积分，批量任务前请先 dry-run。
 - 批量并发可能触发排队、限流或风控，也可能快速消耗积分。
-- 请确认你拥有参考人物肖像、声音和素材的使用授权。
+- 请确认你拥有输入人物形象、声音和文件的使用授权。
 
 ## License
 

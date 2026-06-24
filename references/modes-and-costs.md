@@ -1,6 +1,6 @@
 # Jimeng Digital Human Modes And Costs
 
-Verified on 2026-06-24 with short teacher talking-head test assets.
+Verified on 2026-06-24 with short digital-human talking-head test files.
 
 ## Verified Modes
 
@@ -24,9 +24,9 @@ Observed generation rates:
 - basic digital human: ~0.5 credits/sec
 - quick digital human: ~2 credits/sec
 - master digital human: ~8 credits/sec
-- Seedance 2.0 Mini listener segment: ~6 credits/sec
+- Seedance 2.0 Mini intro segment: ~6 credits/sec
 
-Example 5s listener + 30s teacher talking:
+Example 5s intro + 30s digital-human talking segment:
 
 - basic talking: 30 * 0.5 + 5 * 6 = 45 credits, about 1.16 RMB
 - quick talking: 30 * 2 + 5 * 6 = 90 credits, about 2.31 RMB
@@ -34,8 +34,8 @@ Example 5s listener + 30s teacher talking:
 
 ## Practical Notes
 
-- Basic mode is a video lip-sync route: it reuses the reference video's pose, framing, expression, and motion, then aligns the mouth to the uploaded audio.
+- Basic mode is a video lip-sync route: it reuses the input video's pose, framing, expression, and motion, then aligns the mouth to the uploaded audio.
 - Quick mode is an image-to-talking-human route: it animates a still image with generated subtle motion and lip sync.
 - Master mode is image-based like quick mode, with higher cost.
-- Basic mode can be cheaper than quick mode, but requires a good reference video. Use a standard 9:16 reference video to avoid nonstandard output dimensions.
+- Basic mode can be cheaper than quick mode, but requires a good input video. Use a standard 9:16 input video to avoid nonstandard output dimensions.
 - Do not mix Jimeng web-session credits with Volcengine/BytePlus OmniHuman AK/SK routes unless the user explicitly asks to test those separate billing systems.
